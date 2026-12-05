@@ -52,9 +52,9 @@ export class CustomFields extends Resource {
     /**
      * Get all custom fields.
      * @method GET /v1/workspaces/{workspace_id}/custom-fields
-     * @remarks Documented query: filters, page, limit, order, direction_order, name, type, target, board, is_required, is_sensitive, is_visible, start_date, end_date, field_date (extra keys allowed).
+     * @remarks Documented query: filters, created_at, updated_at, start_date, end_date, field_date, page, limit, order, direction_order, name, type, target, board, is_required, is_sensitive, is_visible (extra keys allowed).
      */
-    listCustomFields(opts: { query?: { filters?: string; page?: string; limit?: number; order?: string; direction_order?: string; name?: string; type?: string; target?: string; board?: string; is_required?: boolean; is_sensitive?: boolean; is_visible?: boolean; start_date?: string; end_date?: string; field_date?: string } & Record<string, unknown> } = {}): Promise<Paged<CustomField>> {
+    listCustomFields(opts: { query?: { filters?: string; created_at?: unknown; updated_at?: unknown; start_date?: string; end_date?: string; field_date?: string; page?: string; limit?: number; order?: string; direction_order?: string; name?: string; type?: string; target?: string; board?: string; is_required?: boolean; is_sensitive?: boolean; is_visible?: boolean } & Record<string, unknown> } = {}): Promise<Paged<CustomField>> {
         return this.http.get('/v1/workspaces/{workspace_id}/custom-fields', { query: opts.query });
     }
 

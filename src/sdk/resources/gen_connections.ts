@@ -35,6 +35,24 @@ export class Connections extends Resource {
     }
 
     /**
+     * deleteMaxPricing.
+     * @method DELETE /v1/workspaces/{workspace_id}/connections/{connection_id}/templates/{template_id}/max-pricing
+     * @remarks Any query params may be sent (none documented).
+     */
+    deleteMaxPricing(connectionId: string, templateId: string, opts: { query?: Record<string, unknown> } = {}): Promise<void> {
+        return this.http.delete('/v1/workspaces/{workspace_id}/connections/{connection_id}/templates/{template_id}/max-pricing', { path: { connection_id: connectionId, template_id: templateId }, query: opts.query });
+    }
+
+    /**
+     * putMaxPricing.
+     * @method PUT /v1/workspaces/{workspace_id}/connections/{connection_id}/templates/{template_id}/max-pricing
+     * @remarks Any query params may be sent (none documented).
+     */
+    putMaxPricing(connectionId: string, templateId: string, body: Partial<Connection>, opts: { query?: Record<string, unknown> } = {}): Promise<Connection> {
+        return this.http.put('/v1/workspaces/{workspace_id}/connections/{connection_id}/templates/{template_id}/max-pricing', { path: { connection_id: connectionId, template_id: templateId }, body, query: opts.query });
+    }
+
+    /**
      * createDuplicate.
      * @method POST /v1/workspaces/{workspace_id}/connections/{connection_id}/templates/duplicate/{duplicate_id}
      * @remarks Any query params may be sent (none documented).
@@ -54,20 +72,20 @@ export class Connections extends Resource {
 
     /**
      * Get the max price visibility in WhatsApp Manager.
-     * @method GET /v1/workspaces/{workspace_id}/connections/{id}/max-pricing/visibility
+     * @method GET /v1/workspaces/{workspace_id}/connections/{connection_id}/max-pricing/visibility
      * @remarks Any query params may be sent (none documented).
      */
-    getVisibility(id: string, opts: { query?: Record<string, unknown> } = {}): Promise<Paged<Connection>> {
-        return this.http.get('/v1/workspaces/{workspace_id}/connections/{id}/max-pricing/visibility', { path: { id }, query: opts.query });
+    getVisibility(connectionId: string, opts: { query?: Record<string, unknown> } = {}): Promise<Paged<Connection>> {
+        return this.http.get('/v1/workspaces/{workspace_id}/connections/{connection_id}/max-pricing/visibility', { path: { connection_id: connectionId }, query: opts.query });
     }
 
     /**
      * Set the max price visibility in WhatsApp Manager.
-     * @method PUT /v1/workspaces/{workspace_id}/connections/{id}/max-pricing/visibility
+     * @method PUT /v1/workspaces/{workspace_id}/connections/{connection_id}/max-pricing/visibility
      * @remarks Any query params may be sent (none documented).
      */
-    putVisibility(id: string, body: Partial<Connection>, opts: { query?: Record<string, unknown> } = {}): Promise<Connection> {
-        return this.http.put('/v1/workspaces/{workspace_id}/connections/{id}/max-pricing/visibility', { path: { id }, body, query: opts.query });
+    putVisibility(connectionId: string, body: Partial<Connection>, opts: { query?: Record<string, unknown> } = {}): Promise<Connection> {
+        return this.http.put('/v1/workspaces/{workspace_id}/connections/{connection_id}/max-pricing/visibility', { path: { connection_id: connectionId }, body, query: opts.query });
     }
 
     /**
@@ -104,6 +122,33 @@ export class Connections extends Resource {
      */
     getChat(connectionId: string, opts: { query?: { filters?: string } & Record<string, unknown> } = {}): Promise<Paged<Connection>> {
         return this.http.get('/v1/workspaces/{workspace_id}/connections/{connection_id}/templates/chat', { path: { connection_id: connectionId }, query: opts.query });
+    }
+
+    /**
+     * Update the access token of a whatsapp or instagram connection credential.
+     * @method PUT /v1/workspaces/{workspace_id}/connections/{id}/access-token
+     * @remarks Any query params may be sent (none documented).
+     */
+    putAccessToken(id: string, body: Partial<Connection>, opts: { query?: Record<string, unknown> } = {}): Promise<Connection> {
+        return this.http.put('/v1/workspaces/{workspace_id}/connections/{id}/access-token', { path: { id }, body, query: opts.query });
+    }
+
+    /**
+     * getMaxPricesBidsHistory.
+     * @method GET /v1/workspaces/{workspace_id}/connections/{connection_id}/max-prices-bids-history
+     * @remarks Documented query: template, populate, filters (extra keys allowed).
+     */
+    getMaxPricesBidsHistory(connectionId: string, opts: { query?: { template?: string; populate?: string; filters?: string } & Record<string, unknown> } = {}): Promise<Paged<Connection>> {
+        return this.http.get('/v1/workspaces/{workspace_id}/connections/{connection_id}/max-prices-bids-history', { path: { connection_id: connectionId }, query: opts.query });
+    }
+
+    /**
+     * getMaxPricesLogs.
+     * @method GET /v1/workspaces/{workspace_id}/connections/{connection_id}/max-prices-logs
+     * @remarks Documented query: template, populate, filters (extra keys allowed).
+     */
+    getMaxPricesLogs(connectionId: string, opts: { query?: { template?: string; populate?: string; filters?: string } & Record<string, unknown> } = {}): Promise<Paged<Connection>> {
+        return this.http.get('/v1/workspaces/{workspace_id}/connections/{connection_id}/max-prices-logs', { path: { connection_id: connectionId }, query: opts.query });
     }
 
     /**
@@ -307,9 +352,9 @@ export class Connections extends Resource {
     /**
      * Get all connections.
      * @method GET /v1/workspaces/{workspace_id}/connections
-     * @remarks Documented query: start_date, end_date, field_date, created_at, updated_at, page, limit, order, direction_order, name, key, type, generic_type, types, status, calling_mode, populate, ids, is_deleted (extra keys allowed).
+     * @remarks Documented query: created_at, updated_at, start_date, end_date, field_date, page, limit, order, direction_order, name, key, type, generic_type, types, status, calling_mode, populate, ids, is_deleted (extra keys allowed).
      */
-    listConnectionsV1(opts: { query?: { start_date?: string; end_date?: string; field_date?: string; created_at?: unknown; updated_at?: unknown; page?: string; limit?: number; order?: string; direction_order?: string; name?: string; key?: string; type?: ConnectionChannelCode; generic_type?: ConnectionStatusCode; types?: string[]; status?: ConnectionStatusCode; calling_mode?: string; populate?: string[]; ids?: string[]; is_deleted?: boolean } & Record<string, unknown> } = {}): Promise<Paged<Connection>> {
+    listConnectionsV1(opts: { query?: { created_at?: unknown; updated_at?: unknown; start_date?: string; end_date?: string; field_date?: string; page?: string; limit?: number; order?: string; direction_order?: string; name?: string; key?: string; type?: ConnectionChannelCode; generic_type?: ConnectionStatusCode; types?: string[]; status?: ConnectionStatusCode; calling_mode?: string; populate?: string[]; ids?: string[]; is_deleted?: boolean } & Record<string, unknown> } = {}): Promise<Paged<Connection>> {
         return this.http.get('/v1/workspaces/{workspace_id}/connections', { query: opts.query });
     }
 
@@ -334,9 +379,9 @@ export class Connections extends Resource {
     /**
      * Get all connections (V2).
      * @method GET /v2/workspaces/{workspace_id}/connections
-     * @remarks Documented query: filters, start_date, end_date, field_date, created_at, updated_at, page, limit, order, direction_order, name, key, type, generic_type, types, status, calling_mode, populate, ids, is_deleted (extra keys allowed).
+     * @remarks Documented query: filters, created_at, updated_at, start_date, end_date, field_date, page, limit, order, direction_order, name, key, type, generic_type, types, status, calling_mode, populate, ids, is_deleted (extra keys allowed).
      */
-    listConnections(opts: { query?: { filters?: string; start_date?: string; end_date?: string; field_date?: string; created_at?: unknown; updated_at?: unknown; page?: string; limit?: number; order?: string; direction_order?: string; name?: string; key?: string; type?: ConnectionChannelCode; generic_type?: ConnectionStatusCode; types?: string[]; status?: ConnectionStatusCode; calling_mode?: string; populate?: string[]; ids?: string[]; is_deleted?: boolean } & Record<string, unknown> } = {}): Promise<Paged<Connection>> {
+    listConnections(opts: { query?: { filters?: string; created_at?: unknown; updated_at?: unknown; start_date?: string; end_date?: string; field_date?: string; page?: string; limit?: number; order?: string; direction_order?: string; name?: string; key?: string; type?: ConnectionChannelCode; generic_type?: ConnectionStatusCode; types?: string[]; status?: ConnectionStatusCode; calling_mode?: string; populate?: string[]; ids?: string[]; is_deleted?: boolean } & Record<string, unknown> } = {}): Promise<Paged<Connection>> {
         return this.http.get('/v2/workspaces/{workspace_id}/connections', { query: opts.query });
     }
 }
