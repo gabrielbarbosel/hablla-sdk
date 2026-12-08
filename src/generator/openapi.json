@@ -9,16 +9,16 @@
       "swagger-official"
     ],
     "x-bundle-stats": {
-      "functionsRecovered": 697,
-      "operations": 663,
+      "functionsRecovered": 700,
+      "operations": 669,
       "multipartOperations": 7
     },
     "x-generator": "hablla-sdk generator / extract stage",
-    "x-extracted-at": "2026-11-26T18:01:57.661Z",
+    "x-extracted-at": "2026-12-08T14:40:03.052Z",
     "x-merge-stats": {
-      "studioOperations": 663,
-      "swaggerOnlyAdded": 94,
-      "summariesBackfilled": 216
+      "studioOperations": 669,
+      "swaggerOnlyAdded": 93,
+      "summariesBackfilled": 218
     }
   },
   "servers": [
@@ -4070,6 +4070,22 @@
             }
           },
           {
+            "name": "created_at",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/DateRangeDTO"
+            }
+          },
+          {
+            "name": "updated_at",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/DateRangeDTO"
+            }
+          },
+          {
             "name": "start_date",
             "required": false,
             "in": "query",
@@ -4097,22 +4113,6 @@
                 "created_at",
                 "updated_at"
               ]
-            }
-          },
-          {
-            "name": "created_at",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "$ref": "#/components/schemas/DateRangeDTO"
-            }
-          },
-          {
-            "name": "updated_at",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "$ref": "#/components/schemas/DateRangeDTO"
             }
           },
           {
@@ -4396,6 +4396,22 @@
             "x-source": "bundle"
           },
           {
+            "name": "created_at",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/DateRangeDTO"
+            }
+          },
+          {
+            "name": "updated_at",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/DateRangeDTO"
+            }
+          },
+          {
             "name": "start_date",
             "required": false,
             "in": "query",
@@ -4423,22 +4439,6 @@
                 "created_at",
                 "updated_at"
               ]
-            }
-          },
-          {
-            "name": "created_at",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "$ref": "#/components/schemas/DateRangeDTO"
-            }
-          },
-          {
-            "name": "updated_at",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "$ref": "#/components/schemas/DateRangeDTO"
             }
           },
           {
@@ -5379,6 +5379,473 @@
           }
         },
         "summary": "Get all meta waba logs for a connection."
+      }
+    },
+    "/v1/workspaces/{workspace_id}/connections/{connection_id}/max-pricing/visibility": {
+      "get": {
+        "operationId": "getMaxPriceVisibilityApi",
+        "tags": [
+          "connections"
+        ],
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-source": "bundle",
+        "x-bundle-fn": "getMaxPriceVisibilityApi",
+        "x-sdk-method": "getMaxPriceVisibility",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Connection"
+                      }
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request (validation failed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid token)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden (insufficient permissions)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get the max price visibility in WhatsApp Manager."
+      },
+      "put": {
+        "operationId": "setMaxPriceVisibilityApi",
+        "tags": [
+          "connections"
+        ],
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-source": "bundle",
+        "x-bundle-fn": "setMaxPriceVisibilityApi",
+        "x-sdk-method": "setMaxPriceVisibility",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "x-source": "generic"
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Connection"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request (validation failed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid token)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden (insufficient permissions)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict (duplicate or concurrent modification)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Set the max price visibility in WhatsApp Manager."
+      }
+    },
+    "/v1/workspaces/{workspace_id}/connections/{connection_id}/max-prices-logs": {
+      "get": {
+        "operationId": "getMaxPricesLogsApi",
+        "tags": [
+          "connections"
+        ],
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "template",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-source": "bundle"
+          },
+          {
+            "name": "populate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-source": "bundle"
+          },
+          {
+            "name": "filters",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-source": "bundle"
+          }
+        ],
+        "x-source": "bundle",
+        "x-bundle-fn": "getMaxPricesLogsApi",
+        "x-sdk-method": "getMaxPricesLogs",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Connection"
+                      }
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request (validation failed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid token)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden (insufficient permissions)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspace_id}/connections/{connection_id}/max-prices-bids-history": {
+      "get": {
+        "operationId": "getMaxPricesBidsHistoryApi",
+        "tags": [
+          "connections"
+        ],
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "template",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-source": "bundle"
+          },
+          {
+            "name": "populate",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-source": "bundle"
+          },
+          {
+            "name": "filters",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-source": "bundle"
+          }
+        ],
+        "x-source": "bundle",
+        "x-bundle-fn": "getMaxPricesBidsHistoryApi",
+        "x-sdk-method": "getMaxPricesBidsHistory",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Connection"
+                      }
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request (validation failed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid token)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden (insufficient permissions)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/v1/workspaces/{workspace_id}/connections/{connection_id}/subscribed-apps": {
@@ -8469,6 +8936,52 @@
             "x-source": "bundle"
           },
           {
+            "name": "created_at",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/DateRangeDTO"
+            }
+          },
+          {
+            "name": "updated_at",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/DateRangeDTO"
+            }
+          },
+          {
+            "name": "start_date",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "end_date",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field_date",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "created_at",
+                "updated_at"
+              ]
+            }
+          },
+          {
             "name": "page",
             "required": false,
             "in": "query",
@@ -9476,6 +9989,15 @@
             "name": "no_owner",
             "required": false,
             "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "no_tags",
+            "required": false,
+            "in": "query",
+            "description": "Only cards without tags. Cannot be combined with tags.",
             "schema": {
               "type": "boolean"
             }
@@ -11242,6 +11764,15 @@
             }
           },
           {
+            "name": "no_tags",
+            "required": false,
+            "in": "query",
+            "description": "Only cards without tags. Cannot be combined with tags.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
             "name": "custom_fields",
             "required": false,
             "in": "query",
@@ -12176,6 +12707,15 @@
             "name": "no_owner",
             "required": false,
             "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "no_tags",
+            "required": false,
+            "in": "query",
+            "description": "Only cards without tags. Cannot be combined with tags.",
             "schema": {
               "type": "boolean"
             }
@@ -14301,6 +14841,52 @@
             "x-source": "bundle"
           },
           {
+            "name": "created_at",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/DateRangeDTO"
+            }
+          },
+          {
+            "name": "updated_at",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/DateRangeDTO"
+            }
+          },
+          {
+            "name": "start_date",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "end_date",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "name": "field_date",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "created_at",
+                "updated_at"
+              ]
+            }
+          },
+          {
             "name": "page",
             "required": false,
             "in": "query",
@@ -14422,34 +15008,6 @@
             "in": "query",
             "schema": {
               "type": "boolean"
-            }
-          },
-          {
-            "name": "start_date",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "end_date",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "field_date",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "type": "string",
-              "enum": [
-                "created_at",
-                "updated_at"
-              ]
             }
           }
         ],
@@ -41794,6 +42352,22 @@
             "x-source": "bundle"
           },
           {
+            "name": "created_at",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/DateRangeDTO"
+            }
+          },
+          {
+            "name": "updated_at",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/DateRangeDTO"
+            }
+          },
+          {
             "name": "start_date",
             "required": false,
             "in": "query",
@@ -41821,22 +42395,6 @@
                 "created_at",
                 "updated_at"
               ]
-            }
-          },
-          {
-            "name": "created_at",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "$ref": "#/components/schemas/DateRangeDTO"
-            }
-          },
-          {
-            "name": "updated_at",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "$ref": "#/components/schemas/DateRangeDTO"
             }
           },
           {
@@ -50641,6 +51199,22 @@
             "x-source": "bundle"
           },
           {
+            "name": "created_at",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/DateRangeDTO"
+            }
+          },
+          {
+            "name": "updated_at",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/DateRangeDTO"
+            }
+          },
+          {
             "name": "start_date",
             "required": false,
             "in": "query",
@@ -50668,22 +51242,6 @@
                 "created_at",
                 "updated_at"
               ]
-            }
-          },
-          {
-            "name": "created_at",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "$ref": "#/components/schemas/DateRangeDTO"
-            }
-          },
-          {
-            "name": "updated_at",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "$ref": "#/components/schemas/DateRangeDTO"
             }
           },
           {
@@ -58329,6 +58887,22 @@
             "x-source": "bundle"
           },
           {
+            "name": "created_at",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/DateRangeDTO"
+            }
+          },
+          {
+            "name": "updated_at",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/DateRangeDTO"
+            }
+          },
+          {
             "name": "start_date",
             "required": false,
             "in": "query",
@@ -58356,22 +58930,6 @@
                 "created_at",
                 "updated_at"
               ]
-            }
-          },
-          {
-            "name": "created_at",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "$ref": "#/components/schemas/DateRangeDTO"
-            }
-          },
-          {
-            "name": "updated_at",
-            "required": false,
-            "in": "query",
-            "schema": {
-              "$ref": "#/components/schemas/DateRangeDTO"
             }
           },
           {
@@ -62171,6 +62729,217 @@
         }
       }
     },
+    "/v1/workspaces/{workspace_id}/connections/{connection_id}/templates/{template_id}/max-pricing": {
+      "put": {
+        "operationId": "setTemplateMaxPricingApi",
+        "tags": [
+          "connections"
+        ],
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "template_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-source": "bundle",
+        "x-bundle-fn": "setTemplateMaxPricingApi",
+        "x-sdk-method": "setTemplateMaxPricing",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          },
+          "x-source": "generic"
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Connection"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request (validation failed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid token)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden (insufficient permissions)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict (duplicate or concurrent modification)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "removeTemplateMaxPricingApi",
+        "tags": [
+          "connections"
+        ],
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "connection_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "template_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "x-source": "bundle",
+        "x-bundle-fn": "removeTemplateMaxPricingApi",
+        "x-sdk-method": "removeTemplateMaxPricing",
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "400": {
+            "description": "Bad request (validation failed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid token)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden (insufficient permissions)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/workspaces/{workspace_id}/training-bases": {
       "post": {
         "operationId": "createTrainingBaseApi",
@@ -62664,6 +63433,22 @@
               "type": "string"
             },
             "x-source": "bundle"
+          },
+          {
+            "name": "created_at",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/DateRangeDTO"
+            }
+          },
+          {
+            "name": "updated_at",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/DateRangeDTO"
+            }
           },
           {
             "name": "page",
@@ -68447,6 +69232,249 @@
         "summary": "Get all messages by service and connection."
       }
     },
+    "/v1/workspaces/{workspace_id}/cards-groups": {
+      "get": {
+        "operationId": "getAllCardsGroupsApi",
+        "tags": [
+          "cards-groups"
+        ],
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filters",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-source": "bundle"
+          }
+        ],
+        "x-source": "bundle",
+        "x-bundle-fn": "getAllCardsGroupsApi",
+        "x-sdk-method": "getAllCardsGroups",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad request (validation failed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid token)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden (insufficient permissions)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspace_id}/cards-groups/{cards_group_id}/items": {
+      "get": {
+        "operationId": "getAllCardsGroupsItemsApi",
+        "tags": [
+          "cards-groups"
+        ],
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cards_group_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filters",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-source": "bundle"
+          }
+        ],
+        "x-source": "bundle",
+        "x-bundle-fn": "getAllCardsGroupsItemsApi",
+        "x-sdk-method": "getAllCardsGroupsItems",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad request (validation failed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid token)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden (insufficient permissions)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/workspaces/{workspace_id}/dictionaries-fields": {
+      "get": {
+        "operationId": "getDictionaryFieldsApi",
+        "tags": [
+          "dictionaries-fields"
+        ],
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "filters",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "x-source": "bundle"
+          }
+        ],
+        "x-source": "bundle",
+        "x-bundle-fn": "getDictionaryFieldsApi",
+        "x-sdk-method": "getDictionaryFields",
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "400": {
+            "description": "Bad request (validation failed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid token)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden (insufficient permissions)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/workspaces/{workspace_id}/cdn": {
       "post": {
         "operationId": "uploadFilesApi",
@@ -69416,249 +70444,6 @@
         }
       }
     },
-    "/v1/workspaces/{workspace_id}/cards-groups": {
-      "get": {
-        "operationId": "getAllCardsGroupsApi",
-        "tags": [
-          "cards-groups"
-        ],
-        "parameters": [
-          {
-            "name": "workspace_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "filters",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "x-source": "bundle"
-          }
-        ],
-        "x-source": "bundle",
-        "x-bundle-fn": "getAllCardsGroupsApi",
-        "x-sdk-method": "getAllCardsGroups",
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "400": {
-            "description": "Bad request (validation failed)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized (missing or invalid token)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden (insufficient permissions)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v1/workspaces/{workspace_id}/cards-groups/{cards_group_id}/items": {
-      "get": {
-        "operationId": "getAllCardsGroupsItemsApi",
-        "tags": [
-          "cards-groups"
-        ],
-        "parameters": [
-          {
-            "name": "workspace_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "cards_group_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "filters",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "x-source": "bundle"
-          }
-        ],
-        "x-source": "bundle",
-        "x-bundle-fn": "getAllCardsGroupsItemsApi",
-        "x-sdk-method": "getAllCardsGroupsItems",
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "400": {
-            "description": "Bad request (validation failed)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized (missing or invalid token)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden (insufficient permissions)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Resource not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/v1/workspaces/{workspace_id}/dictionaries-fields": {
-      "get": {
-        "operationId": "getDictionaryFieldsApi",
-        "tags": [
-          "dictionaries-fields"
-        ],
-        "parameters": [
-          {
-            "name": "workspace_id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "filters",
-            "in": "query",
-            "required": false,
-            "schema": {
-              "type": "string"
-            },
-            "x-source": "bundle"
-          }
-        ],
-        "x-source": "bundle",
-        "x-bundle-fn": "getDictionaryFieldsApi",
-        "x-sdk-method": "getDictionaryFields",
-        "responses": {
-          "200": {
-            "description": "OK"
-          },
-          "400": {
-            "description": "Bad request (validation failed)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized (missing or invalid token)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden (insufficient permissions)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "/v1/workspaces/{workspace_id}/ai-settings": {
       "patch": {
         "description": "Turns the AI features of the workspace on and off. Merges into the existing settings, so sending one feature does not clear the others. A feature with no setting is ON, which is the behaviour before this route existed.",
@@ -70025,6 +70810,15 @@
             "name": "no_owner",
             "required": false,
             "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "no_tags",
+            "required": false,
+            "in": "query",
+            "description": "Only cards without tags. Cannot be combined with tags.",
             "schema": {
               "type": "boolean"
             }
@@ -70636,226 +71430,6 @@
         "x-sdk-method": "ConnectionsController_getMaxPriceReachEstimate_v1"
       }
     },
-    "/v1/workspaces/{workspace_id}/connections/{id}/max-pricing/visibility": {
-      "get": {
-        "description": "Returns the current value on Meta and who changed it last through Hablla.",
-        "operationId": "ConnectionsController_getMaxPriceVisibility_v1",
-        "parameters": [
-          {
-            "name": "workspace_id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "results": {
-                      "type": "array",
-                      "items": {
-                        "$ref": "#/components/schemas/Connection"
-                      }
-                    }
-                  },
-                  "additionalProperties": true
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad request (validation failed)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized (missing or invalid token)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden (insufficient permissions)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Resource not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Get the max price visibility in WhatsApp Manager.",
-        "tags": [
-          "connections"
-        ],
-        "x-source": "swagger",
-        "x-sdk-method": "ConnectionsController_getMaxPriceVisibility_v1"
-      },
-      "put": {
-        "operationId": "ConnectionsController_setMaxPriceVisibility_v1",
-        "parameters": [
-          {
-            "name": "workspace_id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Connection"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad request (validation failed)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized (missing or invalid token)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden (insufficient permissions)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Resource not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "409": {
-            "description": "Conflict (duplicate or concurrent modification)",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Internal server error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ApiError"
-                }
-              }
-            }
-          }
-        },
-        "security": [
-          {
-            "bearer": []
-          }
-        ],
-        "summary": "Set the max price visibility in WhatsApp Manager.",
-        "tags": [
-          "connections"
-        ],
-        "x-source": "swagger",
-        "x-sdk-method": "ConnectionsController_setMaxPriceVisibility_v1"
-      }
-    },
     "/v1/workspaces/{workspace_id}/connections/multiple": {
       "get": {
         "operationId": "ConnectionsController_getByIdArray_v1",
@@ -71039,6 +71613,122 @@
         ],
         "x-source": "swagger",
         "x-sdk-method": "ConnectionsController_getAvailablesConnection_v1"
+      }
+    },
+    "/v1/workspaces/{workspace_id}/connections/{id}/access-token": {
+      "put": {
+        "operationId": "ConnectionsController_updateAccessToken_v1",
+        "parameters": [
+          {
+            "name": "workspace_id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Connection"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request (validation failed)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized (missing or invalid token)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden (insufficient permissions)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict (duplicate or concurrent modification)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal server error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "summary": "Update the access token of a whatsapp or instagram connection credential.",
+        "tags": [
+          "connections"
+        ],
+        "x-source": "swagger",
+        "x-sdk-method": "ConnectionsController_updateAccessToken_v1"
       }
     },
     "/v1/workspaces/{workspace_id}/connections/{id}/messages": {
@@ -77218,6 +77908,15 @@
             "name": "no_owner",
             "required": false,
             "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "no_tags",
+            "required": false,
+            "in": "query",
+            "description": "Only cards without tags. Cannot be combined with tags.",
             "schema": {
               "type": "boolean"
             }
