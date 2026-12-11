@@ -1,5 +1,27 @@
 # Changelog
 
+## v0.11.0 (2026-12-11)
+
+**Classification:** `breaking` — endpoints +0 / -11 / ~0 incompatible / 0 extended.
+
+### Removed endpoints
+
+- `GET /v1/workspaces/{workspace_id}/reports/alloy-reports/campaigns/emails-funnel (reports)`
+- `GET /v1/workspaces/{workspace_id}/reports/alloy-reports/campaigns/emails-histograms (reports)`
+- `GET /v1/workspaces/{workspace_id}/reports/alloy-reports/campaigns/emails-kpi (reports)`
+- `GET /v1/workspaces/{workspace_id}/reports/alloy-reports/campaigns/emails-read-heatmap (reports)`
+- `GET /v1/workspaces/{workspace_id}/reports/alloy-reports/campaigns/emails-timeline (reports)`
+- `GET /v1/workspaces/{workspace_id}/reports/alloy-reports/campaigns/messages-funnel (reports)`
+- `GET /v1/workspaces/{workspace_id}/reports/alloy-reports/campaigns/messages-histograms (reports)`
+- `GET /v1/workspaces/{workspace_id}/reports/alloy-reports/campaigns/messages-kpi (reports)`
+- `GET /v1/workspaces/{workspace_id}/reports/alloy-reports/campaigns/messages-list (reports)`
+- `GET /v1/workspaces/{workspace_id}/reports/alloy-reports/campaigns/messages-read-heatmap (reports)`
+- `GET /v1/workspaces/{workspace_id}/reports/alloy-reports/campaigns/messages-timeline (reports)`
+
+### Files
+
+- changed `gen_reports.ts`
+
 ## v0.10.0 (2026-12-08)
 
 **Classification:** `breaking` — endpoints +7 / -2 / ~0 incompatible / 12 extended.
