@@ -11,6 +11,15 @@ export interface HabllaAgent {
 /** `hablla-agent` resource (generated from openapi.json). */
 export class HabllaAgent extends Resource {
     /**
+     * getHistory.
+     * @method GET /v1/workspaces/{workspace_id}/hablla-agent/{hablla_agent_id}/skill/{skill_id}/history/{history_id}
+     * @remarks Any query params may be sent (none documented).
+     */
+    getHistory(habllaAgentId: string, skillId: string, historyId: string, opts: { query?: Record<string, unknown> } = {}): Promise<HabllaAgent> {
+        return this.http.get('/v1/workspaces/{workspace_id}/hablla-agent/{hablla_agent_id}/skill/{skill_id}/history/{history_id}', { path: { hablla_agent_id: habllaAgentId, skill_id: skillId, history_id: historyId }, query: opts.query });
+    }
+
+    /**
      * putHistory.
      * @method PUT /v1/workspaces/{workspace_id}/hablla-agent/{hablla_agent_id}/skill/{skill_id}/history/{history_id}
      * @remarks Any query params may be sent (none documented).
@@ -26,6 +35,15 @@ export class HabllaAgent extends Resource {
      */
     getAgentHistoryBySkill(habllaAgentId: string, skillId: string, opts: { query?: { filters?: string } & Record<string, unknown> } = {}): Promise<Paged<HabllaAgent>> {
         return this.http.get('/v1/workspaces/{workspace_id}/hablla-agent/{hablla_agent_id}/skill/{skill_id}/history', { path: { hablla_agent_id: habllaAgentId, skill_id: skillId }, query: opts.query, queryFormat: 'json' });
+    }
+
+    /**
+     * getRestore.
+     * @method GET /v1/workspaces/{workspace_id}/hablla-agent/{hablla_agent_id}/restore/{restore_id}
+     * @remarks Any query params may be sent (none documented).
+     */
+    getRestore(habllaAgentId: string, restoreId: string, opts: { query?: Record<string, unknown> } = {}): Promise<HabllaAgent> {
+        return this.http.get('/v1/workspaces/{workspace_id}/hablla-agent/{hablla_agent_id}/restore/{restore_id}', { path: { hablla_agent_id: habllaAgentId, restore_id: restoreId }, query: opts.query });
     }
 
     /**
@@ -49,9 +67,9 @@ export class HabllaAgent extends Resource {
     /**
      * getAgentSkillById.
      * @method GET /v1/workspaces/{workspace_id}/hablla-agent/{hablla_agent_id}/skill/{skill_id}
-     * @remarks Documented query: filters (extra keys allowed).
+     * @remarks Any query params may be sent (none documented).
      */
-    getAgentSkillById(habllaAgentId: string, skillId: string, opts: { query?: { filters?: string } & Record<string, unknown> } = {}): Promise<HabllaAgent> {
+    getAgentSkillById(habllaAgentId: string, skillId: string, opts: { query?: Record<string, unknown> } = {}): Promise<HabllaAgent> {
         return this.http.get('/v1/workspaces/{workspace_id}/hablla-agent/{hablla_agent_id}/skill/{skill_id}', { path: { hablla_agent_id: habllaAgentId, skill_id: skillId }, query: opts.query, queryFormat: 'json' });
     }
 
