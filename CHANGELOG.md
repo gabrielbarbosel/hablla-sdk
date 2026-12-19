@@ -1,5 +1,39 @@
 # Changelog
 
+## v0.11.0 (2026-12-19)
+
+**Classification:** `breaking` — endpoints +2 / -11 / ~1 incompatible / 0 extended.
+
+### Removed endpoints
+
+- `GET /v1/workspaces/{workspace_id}/reports/alloy-reports/campaigns/emails-funnel (reports)`
+- `GET /v1/workspaces/{workspace_id}/reports/alloy-reports/campaigns/emails-histograms (reports)`
+- `GET /v1/workspaces/{workspace_id}/reports/alloy-reports/campaigns/emails-kpi (reports)`
+- `GET /v1/workspaces/{workspace_id}/reports/alloy-reports/campaigns/emails-read-heatmap (reports)`
+- `GET /v1/workspaces/{workspace_id}/reports/alloy-reports/campaigns/emails-timeline (reports)`
+- `GET /v1/workspaces/{workspace_id}/reports/alloy-reports/campaigns/messages-funnel (reports)`
+- `GET /v1/workspaces/{workspace_id}/reports/alloy-reports/campaigns/messages-histograms (reports)`
+- `GET /v1/workspaces/{workspace_id}/reports/alloy-reports/campaigns/messages-kpi (reports)`
+- `GET /v1/workspaces/{workspace_id}/reports/alloy-reports/campaigns/messages-list (reports)`
+- `GET /v1/workspaces/{workspace_id}/reports/alloy-reports/campaigns/messages-read-heatmap (reports)`
+- `GET /v1/workspaces/{workspace_id}/reports/alloy-reports/campaigns/messages-timeline (reports)`
+
+### Incompatible signature changes
+
+- `GET /v1/workspaces/{workspace_id}/hablla-agent/{hablla_agent_id}/skill/{skill_id} (habllaAgent)`
+  - before: `getAgentSkillById(habllaAgentId: string, skillId: string, opts: { query?: { filters?: string } & Record<string, unknown> } = {}): Promise<HabllaAgent>`
+  - after: `getAgentSkillById(habllaAgentId: string, skillId: string, opts: { query?: Record<string, unknown> } = {}): Promise<HabllaAgent>`
+
+### Added endpoints
+
+- `GET /v1/workspaces/{workspace_id}/hablla-agent/{hablla_agent_id}/restore/{restore_id} (habllaAgent)`
+- `GET /v1/workspaces/{workspace_id}/hablla-agent/{hablla_agent_id}/skill/{skill_id}/history/{history_id} (habllaAgent)`
+
+### Files
+
+- changed `gen_habllaAgent.ts`
+- changed `gen_reports.ts`
+
 ## v0.10.0 (2026-12-08)
 
 **Classification:** `breaking` — endpoints +7 / -2 / ~0 incompatible / 12 extended.
